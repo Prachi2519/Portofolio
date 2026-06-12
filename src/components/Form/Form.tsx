@@ -1,91 +1,66 @@
+import { useState } from 'react'
+import type { FormEvent } from 'react'
 import { Container, ContainerSucces } from './styles'
-import { useForm, ValidationError } from '@formspree/react'
-import { toast, ToastContainer } from 'react-toastify'
-import ReCAPTCHA from 'react-google-recaptcha'
-import { useEffect, useState } from 'react'
-import validator from 'validator'
+import { profile } from '../../data/profile'
 
 export function Form() {
-  const [state, handleSubmit] = useForm('xknkpqry')
-  const [validEmail, setValidEmail] = useState(false)
-  const [isHuman, setIsHuman] = useState(false)
+  const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
-  function verifyEmail(email: string) {
-    if (validator.isEmail(email)) {
-      setValidEmail(true)
-    } else {
-      setValidEmail(false)
-    }
+  const [sent, setSent] = useState(false)
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const subject = encodeURIComponent('Portfolio inquiry for Prachi Gupta')
+    const body = encodeURIComponent(`From: ${email}\n\n${message}`)
+
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+    setSent(true)
   }
-  useEffect(() => {
-    if (state.succeeded) {
-      toast.success('Email successfully sent!', {
-        position: toast.POSITION.BOTTOM_LEFT,
-        pauseOnFocusLoss: false,
-        closeOnClick: true,
-        hideProgressBar: false,
-        toastId: 'succeeded',
-      })
-    }
-  })
-  if (state.succeeded) {
+
+  if (sent) {
     return (
       <ContainerSucces>
-        <h3>Thanks for getting in touch!</h3>
+        <h3>Your email draft is ready.</h3>
         <button
           onClick={() => {
-            window.scrollTo({ top: 0, behavior: 'smooth' })
+            setSent(false)
           }}
         >
-          Back to the top
+          Send another message
         </button>
-        <ToastContainer />
       </ContainerSucces>
     )
   }
+
   return (
     <Container>
-      <h2>Get in touch using the form</h2>
+      <h2>Send a short note</h2>
       <form onSubmit={handleSubmit}>
         <input
-          placeholder="Email"
+          placeholder="Your email"
           id="email"
           type="email"
           name="email"
-          onChange={(e) => {
-            verifyEmail(e.target.value)
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value)
           }}
           required
         />
-        <ValidationError prefix="Email" field="email" errors={state.errors} />
         <textarea
           required
-          placeholder="Send a message to get started."
+          placeholder="Tell me what you are building."
           id="message"
           name="message"
-          onChange={(e) => {
-            setMessage(e.target.value)
+          value={message}
+          onChange={(event) => {
+            setMessage(event.target.value)
           }}
         />
-        <ValidationError
-          prefix="Message"
-          field="message"
-          errors={state.errors}
-        />
-        <ReCAPTCHA
-          sitekey="6Lfj9NYfAAAAAP8wPLtzrsSZeACIcGgwuEIRvbSg"
-          onChange={(e) => {
-            setIsHuman(true)
-          }}
-        ></ReCAPTCHA>
-        <button
-          type="submit"
-          disabled={state.submitting || !validEmail || !message || !isHuman}
-        >
-          Submit
+        <button type="submit" disabled={!email || !message}>
+          Open email draft
         </button>
       </form>
-      <ToastContainer />
     </Container>
   )
 }

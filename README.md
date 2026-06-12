@@ -1,16 +1,18 @@
-# Portfolio of Vinayak Singh
+# Portfolio of Prachi Gupta
 
-<img src ="https://github.com/CodeVinayak/CodeVinayak/blob/5920a79f4c5977332a67caf91125241cf0fc46b5/www.vinayaksingh.in.png" />
- 
-This project was created with CRA (Create React App)
+Software developer portfolio for Prachi Gupta, built with Create React App, TypeScript, and styled-components.
 
-This is my portfolio website to introduce myself, here I put my skills, projects, and contact details.
+## Highlights
 
-## Technologies used:
-- React
-- Typescript
-- Styled Components
- 
-## To run this project:
-- yarn install
-- yarn run start
+- React and TypeScript portfolio UI
+- Recruiter-ready copy for fresher backend and full-stack developer roles
+- Project cards focused on APIs, authentication, databases, and product workflows
+- Dark theme with minimal motion and responsive layouts
+- Downloadable resume asset
+
+## Run locally
+
+```bash
+npm install
+npm start
+```

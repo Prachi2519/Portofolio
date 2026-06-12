@@ -1,75 +1,78 @@
 import styled from "styled-components";
 
-
 export const Container = styled.section`
-  margin-top: 10rem;
+  padding-top: 12rem;
 
   header{
+    max-width: 76rem;
+    margin: 0 auto;
     text-align: center;
-    h2{
-      text-align: center;
-      font-size: 4rem;
+
+    .eyebrow{
+      color: var(--accent);
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
     }
+
+    h2{
+      color: var(--text);
+      font-size: clamp(3.4rem, 5vw, 6.2rem);
+      line-height: 1.02;
+    }
+
     p{
-      color: var(--green);
-      font-weight: 500;
+      color: var(--muted);
+      font-size: 1.85rem;
+      line-height: 1.7;
+      margin-top: 1.4rem;
     }
   }
 
   .contacts{
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 42rem);
     justify-content: center;
-    gap: 2rem;
-    place-items: center;
-    margin-top: 1.5rem;
+    gap: 1.2rem;
+    margin-top: 3rem;
+
     div{
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 50%;
-      max-width: 30rem;
-      gap: 2rem;
-      background-color: var(--green);
-      border-radius: 1.4rem;
-      padding: 1.6rem 2.8rem;
-      transition: background-color 0.25s;
+      gap: 1.3rem;
+      min-height: 7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-bg);
+      padding: 1.4rem 1.8rem;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+
       img{
-        width: 4rem;
+        width: 2.8rem;
+        filter: var(--icon-filter);
       }
+
       a{
-        color: var(--black);
-        font-weight: 500;
+        color: var(--text);
+        font-weight: 800;
+        overflow-wrap: anywhere;
       }
+
       &:hover{
-        background-color: var(--pink);
-        a{
-          color: #FFF;
-        }
+        border-color: var(--border-strong);
+        background: var(--card-bg-strong);
+        transform: translateY(-2px);
       }
     }
   }
 
+  @media(max-width: 760px){
+    padding-top: 9rem;
 
-  @media(max-width: 960px){
     .contacts{
-      flex-direction: column;
-      div{
-        width: 100%;
-        
-      }
+      grid-template-columns: 1fr;
     }
   }
-  
 `
-/* old one - 2/1/2023 - 
-@media(max-width: 960px){
-    .contacts{
-      flex-direction: column;
-      div{
-        width: 100%;
-        flex-direction: column;
-      }
-    }
-
-*/
