@@ -137,10 +137,55 @@ export const Container = styled.section`
 
       small{
         display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
         width: fit-content;
-        margin-top: auto;
+        margin-top: 1.8rem;
         padding-top: 1.8rem;
         font-weight: 850;
+      }
+
+      .schooling-list{
+        display: grid;
+        gap: 0.9rem;
+        margin-top: 2rem;
+        padding-top: 1.6rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .education-subhead{
+        color: var(--cyan);
+        font-size: 1.2rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .schooling-row{
+        display: grid;
+        grid-template-columns: 7rem minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.8rem;
+
+        & > span{
+          color: var(--text);
+          font-size: 1.25rem;
+          font-weight: 850;
+        }
+
+        p{
+          color: var(--muted);
+          font-size: 1.3rem;
+        }
+
+        strong{
+          display: inline-block;
+          min-width: 6.2rem;
+          color: var(--text);
+          font-size: 1.3rem;
+          font-weight: 850;
+          text-align: right;
+          white-space: nowrap;
+        }
       }
 
       .timeline-points{
@@ -172,7 +217,7 @@ export const Container = styled.section`
 
   .skill-grid{
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.4rem;
     margin-top: 1.4rem;
 
@@ -230,6 +275,81 @@ export const Container = styled.section`
     }
   }
 
+  .about-details{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+    margin-top: 1.4rem;
+
+    article{
+      min-height: 100%;
+      padding: 2.4rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.035)),
+        var(--card-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      position: relative;
+      overflow: hidden;
+
+      &:before{
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 0.25rem;
+        background: linear-gradient(90deg, var(--accent), var(--cyan));
+      }
+    }
+
+    .detail-label{
+      display: block;
+      color: var(--cyan);
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h3{
+      color: var(--text);
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .detail-meta{
+      color: var(--muted);
+      font-size: 1.35rem;
+      line-height: 1.5;
+      margin-top: 0.7rem;
+    }
+
+    ul{
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.6rem;
+    }
+
+    li{
+      color: var(--muted);
+      font-size: 1.42rem;
+      line-height: 1.55;
+      padding-left: 1.6rem;
+      position: relative;
+
+      &:before{
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.8rem;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+    }
+  }
+
   @media (max-width: 1060px){
     .about-grid{
       grid-template-columns: 1fr;
@@ -237,6 +357,10 @@ export const Container = styled.section`
 
     .skill-grid{
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-details{
+      grid-template-columns: 1fr;
     }
   }
 
@@ -249,13 +373,24 @@ export const Container = styled.section`
 
     .summary-block,
     .timeline article,
-    .skill-grid article{
+    .skill-grid article,
+    .about-details article{
       padding: 2rem;
     }
 
     .summary-block{
       .focus-strip{
         grid-template-columns: 1fr;
+      }
+    }
+
+    .timeline article{
+      .schooling-row{
+        grid-template-columns: 6.5rem minmax(0, 1fr);
+
+        strong{
+          grid-column: 2;
+        }
       }
     }
 
